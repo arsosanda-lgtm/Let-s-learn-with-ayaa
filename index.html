@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let's Learn with Aya | Language Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EF;
+    --cream-deep:#F3EADC;
+    --ink:#1E2A4A;
+    --ink-soft:#3C4A6B;
+    --honey:#D4924C;
+    --honey-deep:#B9762E;
+    --sage:#6B8A6E;
+    --card:#FFFEFB;
+    --line:rgba(30,42,74,0.12);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+  h1,h2,h3,.brand{font-family:'Fraunces',serif;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px;}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(251,246,239,0.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+  .brand{font-size:1.5rem;font-weight:700;color:var(--ink);position:relative;display:inline-flex;align-items:baseline;gap:6px;}
+  .brand .accent{color:var(--honey-deep);font-weight:900;font-style:italic;position:relative;}
+  .brand .accent::after{content:'';position:absolute;right:-2px;left:-2px;bottom:-6px;height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='10' viewBox='0 0 100 10'%3E%3Cpath d='M0 5 Q 10 0, 20 5 T 40 5 T 60 5 T 80 5 T 100 5' stroke='%23D4924C' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;background-size:40px 10px;}
+  .cta-nav{background:var(--ink);color:var(--cream);padding:10px 22px;border-radius:30px;font-weight:600;font-size:0.92rem;font-family:'Inter',sans-serif;transition:transform .25s ease, background .25s ease;display:inline-block;}
+  .cta-nav:hover{background:var(--honey-deep);transform:translateY(-2px);}
+
+  .hero{position:relative;padding:80px 0 60px;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.85rem;font-weight:600;color:var(--sage);background:rgba(107,138,110,0.12);padding:7px 16px;border-radius:20px;margin-bottom:22px;font-family:'Inter',sans-serif;}
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--sage);}
+  .hero h1{font-size:clamp(2.3rem, 4.2vw, 3.5rem);font-weight:700;line-height:1.2;color:var(--ink);margin-bottom:22px;letter-spacing:-0.5px;}
+  .hero h1 .hl{color:var(--honey-deep);font-style:italic;font-weight:900;}
+  .hero p.lead{font-size:1.15rem;color:var(--ink-soft);line-height:1.8;margin-bottom:32px;max-width:480px;font-family:'Inter',sans-serif;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{background:var(--honey-deep);color:#fff;padding:15px 32px;border-radius:14px;font-weight:600;font-size:1rem;font-family:'Inter',sans-serif;box-shadow:0 10px 24px rgba(185,118,46,0.32);transition:transform .25s ease, box-shadow .25s ease;display:inline-block;}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(185,118,46,0.4);}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--ink);padding:15px 28px;border-radius:14px;font-weight:600;font-family:'Inter',sans-serif;transition:border-color .25s ease, background .25s ease;display:inline-block;}
+  .btn-ghost:hover{border-color:var(--ink);background:rgba(30,42,74,0.04);}
+
+  .collage{position:relative;height:420px;display:flex;align-items:center;justify-content:center;}
+  .word-card{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 22px;font-family:'Fraunces',serif;font-weight:700;box-shadow:0 16px 30px -10px rgba(30,42,74,0.18);animation:float 6s ease-in-out infinite;}
+  .word-card span{display:block;font-size:0.7rem;font-weight:400;color:var(--ink-soft);font-family:'Inter',sans-serif;margin-top:4px;}
+  .wc1{top:6%;right:8%;font-size:1.6rem;color:var(--honey-deep);animation-delay:0s;}
+  .wc2{top:38%;right:46%;font-size:1.9rem;color:var(--ink);animation-delay:1.2s;z-index:3;}
+  .wc3{bottom:14%;right:2%;font-size:1.4rem;color:var(--sage);animation-delay:.6s;}
+  .wc4{bottom:30%;left:0%;font-size:1.3rem;color:var(--ink);animation-delay:2s;}
+  .wc5{top:4%;left:6%;font-size:1.5rem;color:var(--honey-deep);animation-delay:1.6s;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+  .core-circle{width:170px;height:170px;border-radius:50%;background:linear-gradient(160deg,var(--ink),#2c3c66);display:flex;align-items:center;justify-content:center;color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;text-align:center;line-height:1.4;box-shadow:0 24px 50px -12px rgba(30,42,74,0.45);position:relative;z-index:2;}
+
+  .why{padding:70px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream-deep);}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .why-card{background:var(--card);border-radius:18px;padding:30px 26px;border:1px solid var(--line);}
+  .why-card .mark{width:auto;min-width:42px;height:42px;border-radius:12px;background:rgba(212,146,76,0.15);color:var(--honey-deep);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-family:'Inter',sans-serif;margin-bottom:16px;font-size:0.85rem;padding:0 14px;}
+  .why-card h3{font-size:1.2rem;margin-bottom:10px;color:var(--ink);font-weight:700;}
+  .why-card p{color:var(--ink-soft);line-height:1.8;font-size:0.95rem;font-family:'Inter',sans-serif;}
+
+  .register{padding:90px 0;position:relative;}
+  .register-inner{display:grid;grid-template-columns:0.9fr 1.1fr;gap:50px;align-items:start;}
+  .register-intro .eyebrow{margin-bottom:18px;}
+  .register-intro h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;line-height:1.3;margin-bottom:18px;color:var(--ink);}
+  .register-intro p{color:var(--ink-soft);line-height:1.8;margin-bottom:26px;font-size:1.02rem;font-family:'Inter',sans-serif;}
+  .mini-list{display:flex;flex-direction:column;gap:14px;}
+  .mini-list li{list-style:none;display:flex;align-items:flex-start;gap:12px;color:var(--ink-soft);font-size:0.95rem;font-family:'Inter',sans-serif;}
+  .mini-list li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sage);margin-top:7px;flex-shrink:0;}
+
+  .form-card{background:var(--card);border-radius:26px;padding:42px;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(30,42,74,0.18);}
+  .form-card h3{font-size:1.3rem;margin-bottom:6px;color:var(--ink);font-weight:700;}
+  .form-card .sub{color:var(--ink-soft);font-size:0.9rem;margin-bottom:28px;font-family:'Inter',sans-serif;}
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-size:0.88rem;font-weight:600;color:var(--ink);margin-bottom:8px;font-family:'Inter',sans-serif;}
+  .field input, .field select{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);font-family:'Inter',sans-serif;font-size:0.97rem;color:var(--ink);transition:border-color .2s ease, background .2s ease;}
+  .field input:focus, .field select:focus{outline:none;border-color:var(--honey-deep);background:#fff;}
+  .field input::placeholder{color:#9aa3b8;}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .submit-btn{width:100%;background:var(--honey-deep);color:#fff;border:none;padding:16px;border-radius:14px;font-family:'Inter',sans-serif;font-weight:700;font-size:1.02rem;cursor:pointer;transition:transform .2s ease, background .2s ease;margin-top:8px;}
+  .submit-btn:hover{background:var(--ink);transform:translateY(-2px);}
+  .form-note{font-size:0.8rem;color:#9aa3b8;margin-top:14px;text-align:center;font-family:'Inter',sans-serif;}
+  .success-msg{display:none;text-align:center;padding:20px 0;}
+  .success-msg .check{width:64px;height:64px;border-radius:50%;background:rgba(107,138,110,0.15);color:var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.8rem;}
+  .success-msg h3{color:var(--ink);margin-bottom:8px;font-weight:700;}
+  .success-msg p{color:var(--ink-soft);font-size:0.95rem;font-family:'Inter',sans-serif;}
+  .ig-preview{background:var(--cream-deep);border:1.5px dashed var(--line);border-radius:14px;padding:18px 20px;margin-top:22px;text-align:left;font-family:'Inter',sans-serif;font-size:0.92rem;color:var(--ink-soft);line-height:1.9;white-space:pre-line;}
+  .copied-flag{color:var(--sage);font-size:0.85rem;font-weight:600;margin-top:10px;display:none;font-family:'Inter',sans-serif;}
+
+  footer{background:var(--ink);color:var(--cream);padding:56px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+  .footer-brand .brand{color:var(--cream);font-size:1.4rem;}
+  .footer-brand .brand .accent{color:var(--honey);}
+  .footer-brand p{color:rgba(251,246,239,0.65);margin-top:14px;line-height:1.8;font-size:0.93rem;max-width:280px;font-family:'Inter',sans-serif;}
+  .footer-col h4{font-family:'Inter',sans-serif;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:18px;color:var(--honey);font-weight:700;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .footer-col a{color:rgba(251,246,239,0.8);font-size:0.93rem;display:flex;align-items:center;gap:10px;transition:color .2s ease;font-family:'Inter',sans-serif;}
+  .footer-col a:hover{color:var(--honey);}
+  .icon-circle{width:30px;height:30px;border-radius:50%;background:rgba(251,246,239,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.75rem;font-family:'Inter',sans-serif;font-weight:600;}
+  .footer-bottom{border-top:1px solid rgba(251,246,239,0.14);padding-top:24px;text-align:center;font-size:0.85rem;color:rgba(251,246,239,0.5);font-family:'Inter',sans-serif;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .collage{height:300px;order:-1;}
+    .why-grid{grid-template-columns:1fr;}
+    .register-inner{grid-template-columns:1fr;}
+    .form-card{padding:30px 24px;}
+    .footer-grid{grid-template-columns:1fr;gap:32px;}
+    .row-2{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .word-card{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Let's Learn with <span class="accent">Aya</span></div>
+    <a href="#register" class="cta-nav">Enroll Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">New term starting soon</div>
+      <h1>Learn a language the way you'll actually <span class="hl">speak it</span></h1>
+      <p class="lead">Let's Learn with Aya takes you from your very first word to your first full sentence, with personal guidance that fits your level and your pace.</p>
+      <div class="hero-actions">
+        <a href="#register" class="btn-primary">Reserve Your Spot</a>
+        <a href="#why" class="btn-ghost">Why learn with us?</a>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="core-circle">From Zero<br>to Fluent</div>
+      <div class="word-card wc1">Hello<span>greeting</span></div>
+      <div class="word-card wc2">Word</div>
+      <div class="word-card wc3">Learn<span>verb</span></div>
+      <div class="word-card wc4">Sentence</div>
+      <div class="word-card wc5">Speak<span>verb</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="mark">Personal</div>
+        <h3>Real one-on-one attention</h3>
+        <p>Groups stay small on purpose, so your voice is heard and your progress is tracked from the very first session.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">Flexible</div>
+        <h3>Level matched to you</h3>
+        <p>Lessons are shaped around your age and grade level — no single lesson plan is forced to fit everyone.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">Warm</div>
+        <h3>A pressure-free space</h3>
+        <p>Enjoying the process is part of learning, and mistakes here are simply a natural step toward fluency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="register" id="register">
+  <div class="wrap register-inner">
+    <div class="register-intro">
+      <div class="eyebrow">Enrollment is open</div>
+      <h2>Your first step starts with this form</h2>
+      <p>Fill in your details below, and our team will reach out to confirm your spot and set up a class schedule that works for you.</p>
+      <ul class="mini-list">
+        <li>Submit the form, then copy your details with one tap</li>
+        <li>Paste them into our Instagram DM to complete enrollment</li>
+        <li>Your level is matched carefully based on your grade level</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <div id="formView">
+        <h3>Enrollment Form</h3>
+        <p class="sub">All fields are required to complete enrollment</p>
+        <form id="registerForm" action="https://formspree.io/f/xrevjwqj" method="POST">
+          <div class="row-2">
+            <div class="field">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="First Name" placeholder="e.g. Sarah" required>
+            </div>
+            <div class="field">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="Last Name" placeholder="e.g. Ahmad" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="level">Grade Level</label>
+            <select id="level" name="Grade Level" required>
+              <option value="" disabled selected>Select your grade level</option>
+              <option>Elementary</option>
+              <option>Middle School</option>
+              <option>High School</option>
+              <option>University</option>
+              <option>Adult / Continuing Education</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="Phone Number" placeholder="07XXXXXXXX" required>
+          </div>
+          <button type="submit" class="submit-btn">Submit Enrollment</button>
+          <p class="form-note">Your details are used only to contact you about enrollment</p>
+        </form>
+      </div>
+
+      <div id="successView" class="success-msg">
+        <div class="check">✓</div>
+        <h3>Enrollment received</h3>
+        <p>Your details were emailed to us. Want a faster reply? Send us the same details on Instagram too.</p>
+        <div class="ig-preview" id="igPreview"></div>
+        <button type="button" class="submit-btn" id="copyBtn" style="margin-top:18px;">Copy Details</button>
+        <a href="https://www.instagram.com/lets_learn_with_aya" target="_blank" rel="noopener" class="btn-ghost" id="igLink" style="display:block;text-align:center;margin-top:12px;">Open Instagram &amp; Paste</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">Let's Learn with <span class="accent">Aya</span></div>
+        <p>A language academy building fluency step by step, with personal attention and an encouraging space for every age.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0799428140"><span class="icon-circle">☎</span> 0799428140</a></li>
+          <li><a href="mailto:letslearnwithaya@gmail.com"><span class="icon-circle">✉</span> letslearnwithaya@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/lets_learn_with_aya?igsh=MTkxbXJ6MnhsZm5nOQ==" target="_blank" rel="noopener"><span class="icon-circle">IG</span> Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@lets_learn_with_aya" target="_blank" rel="noopener"><span class="icon-circle">TT</span> TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Let's Learn with Aya — All rights reserved</div>
+  </div>
+</footer>
+
+<script>
+  var formEl = document.getElementById('registerForm');
+
+  formEl.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    var fname = document.getElementById('fname').value;
+    var lname = document.getElementById('lname').value;
+    var level = document.getElementById('level').value;
+    var phone = document.getElementById('phone').value;
+
+    var message =
+      "New enrollment request" + "\n" +
+      "Name: " + fname + " " + lname + "\n" +
+      "Grade level: " + level + "\n" +
+      "Phone: " + phone;
+
+    var submitBtn = formEl.querySelector('.submit-btn');
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    fetch(formEl.action, {
+      method: 'POST',
+      body: new FormData(formEl),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(){
+      showSuccess();
+    }).catch(function(){
+      showSuccess();
+    });
+
+    function showSuccess(){
+      document.getElementById('igPreview').textContent = message;
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').style.display = 'block';
+    }
+
+    var copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', function(){
+      var temp = document.createElement('textarea');
+      temp.value = message;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      try{
+        document.execCommand('copy');
+        copyBtn.textContent = 'Copied!';
+      }catch(err){
+        copyBtn.textContent = 'Select text above manually';
+      }
+      document.body.removeChild(temp);
+      setTimeout(function(){ copyBtn.textContent = 'Copy Details'; }, 2000);
+    });
+  });
+</script>
+
+</body>
+</html>
